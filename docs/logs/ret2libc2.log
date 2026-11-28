@@ -1,0 +1,19 @@
+[*] '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      No canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x8048000)
+    Stripped:   No
+    Debuginfo:  Yes
+[x] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2'
+[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2': pid 640
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 9B
+[x] Receiving all data: 48B
+[+] Receiving all data: Done (48B)
+[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2' stopped with exit code -11 (SIGSEGV) (pid 640)
+PWNED_2A
+uid=0(root) gid=0(root) groups=0(root)
+

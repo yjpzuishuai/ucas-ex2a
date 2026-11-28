@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/
+docs/video_frames/
+docs/audio/
+docs/narration.wav
+docs/tts.ps1

@@ -1,0 +1,21 @@
+[*] '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      No canary found
+    NX:         NX enabled on new kernels
+    PIE:        No PIE (0x8048000)
+    Stack:      Executable
+    RWX:        Has RWX segments
+    Stripped:   No
+    Debuginfo:  Yes
+[x] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx'
+[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx': pid 623
+[x] Receiving all data
+[x] Receiving all data: 1B
+[x] Receiving all data: 58B
+[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx' stopped with exit code 0 (pid 623)
+[+] Receiving all data: Done (58B)
+
+bye bye ~PWNED_2A
+uid=0(root) gid=0(root) groups=0(root)
+

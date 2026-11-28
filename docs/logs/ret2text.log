@@ -1,0 +1,21 @@
+[*] '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2text'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      No canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x8048000)
+    Stripped:   No
+    Debuginfo:  Yes
+[x] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2text'
+[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2text': pid 611
+[x] Receiving all data
+[x] Receiving all data: 1B
+[x] Receiving all data: 34B
+[x] Receiving all data: 43B
+[x] Receiving all data: 82B
+[+] Receiving all data: Done (82B)
+[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2text' stopped with exit code -11 (SIGSEGV) (pid 611)
+
+Maybe I will tell you next time !PWNED_2A
+uid=0(root) gid=0(root) groups=0(root)
+

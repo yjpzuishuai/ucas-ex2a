@@ -1,0 +1,77 @@
+======================================================================
+ret2text
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+Debuginfo:  Yes
+symbols: {'secure': '0x80485fd', '_start': '0x8048500', 'main': '0x8048648', 'gets': '0x8048460', 'puts': '0x8048480', 'system': '0x8048490'}
+plt: {'gets': '0x8048460', 'puts': '0x8048480', 'system': '0x8048490'}
+binsh: ['0x8048763']
+======================================================================
+ret2shellcode
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled on new kernels
+PIE:        No PIE (0x8048000)
+Stack:      Executable
+RWX:        Has RWX segments
+Stripped:   No
+Debuginfo:  Yes
+symbols: {'buf2': '0x804a080', '_start': '0x8048430', 'main': '0x804852d', 'gets': '0x80483d0', 'puts': '0x80483e0'}
+plt: {'gets': '0x80483d0', 'puts': '0x80483e0'}
+binsh: []
+======================================================================
+ret2syscall
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+Debuginfo:  Yes
+symbols: {'gets': '0x804f650', 'puts': '0x804f7e0', '_start': '0x8048d0a', 'main': '0x8048e24'}
+plt: {}
+binsh: ['0x80be408']
+======================================================================
+ret2libc1
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+Debuginfo:  Yes
+symbols: {'buf2': '0x804a080', 'secure': '0x80485cd', '_start': '0x80484d0', 'main': '0x8048618', 'gets': '0x8048430', 'puts': '0x8048450', 'system': '0x8048460'}
+plt: {'gets': '0x8048430', 'puts': '0x8048450', 'system': '0x8048460'}
+binsh: ['0x8048720']
+======================================================================
+ret2libc2
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+Debuginfo:  Yes
+symbols: {'buf2': '0x804a080', 'secure': '0x80485fd', '_start': '0x8048500', 'main': '0x8048648', 'gets': '0x8048460', 'puts': '0x8048480', 'system': '0x8048490'}
+plt: {'gets': '0x8048460', 'puts': '0x8048480', 'system': '0x8048490'}
+binsh: []
+======================================================================
+ret2libc3
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+Debuginfo:  Yes
+symbols: {'buf2': '0x804a080', 'secure': '0x80485cd', '_start': '0x80484d0', 'main': '0x8048618', 'gets': '0x8048440', 'puts': '0x8048460'}
+plt: {'gets': '0x8048440', 'puts': '0x8048460'}
+binsh: []
+======================================================================
+smallest
+RELRO:      No RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x400000)
+symbols: {}
+plt: {}
+binsh: []
