@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -13,8 +14,9 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-SOURCE = os.path.join(DOCS, "演示视频演讲稿.md")
-TARGET = os.path.join(DOCS, "演示视频演讲稿.docx")
+# 可传入任意 md 路径：python tools/make_speech.py docs/xxx.md
+SOURCE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(DOCS, "演示视频演讲稿.md")
+TARGET = os.path.splitext(SOURCE)[0] + ".docx"
 
 INLINE_RE = re.compile(r"(\*\*.+?\*\*|`[^`]+?`)")
 
