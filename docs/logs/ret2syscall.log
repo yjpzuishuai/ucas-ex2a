@@ -7,10 +7,10 @@
     Stripped:   No
     Debuginfo:  Yes
 [x] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2syscall'
-[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2syscall': pid 1079
+[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2syscall': pid 1359
 [x] Receiving all data
 [x] Receiving all data: 1B
-[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2syscall' stopped with exit code 0 (pid 1079)
+[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2syscall' stopped with exit code 0 (pid 1359)
 [x] Receiving all data: 49B
 [+] Receiving all data: Done (49B)
 

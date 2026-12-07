@@ -7,12 +7,12 @@
     Stripped:   No
     Debuginfo:  Yes
 [x] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2'
-[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2': pid 1093
+[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2': pid 1371
 [x] Receiving all data
 [x] Receiving all data: 0B
 [x] Receiving all data: 48B
 [+] Receiving all data: Done (48B)
-[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2' stopped with exit code -11 (SIGSEGV) (pid 1093)
+[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2libc2' stopped with exit code -11 (SIGSEGV) (pid 1371)
 PWNED_2A
 uid=0(root) gid=0(root) groups=0(root)
 

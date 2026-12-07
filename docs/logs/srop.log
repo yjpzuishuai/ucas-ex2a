@@ -5,12 +5,12 @@
     NX:         NX enabled
     PIE:        No PIE (0x400000)
 [x] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/smallest'
-[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/smallest': pid 1107
-[+] leaked stack pointer = 0x7ffd3f6f95d4
-[+] frame base            = 0x7ffd3f6f95d0
+[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/smallest': pid 1385
+[+] leaked stack pointer = 0x7ffc8e8e81a9
+[+] frame base            = 0x7ffc8e8e81a0
 [x] Receiving all data
 [x] Receiving all data: 0B
-[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/smallest' stopped with exit code 0 (pid 1107)
+[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/smallest' stopped with exit code 0 (pid 1385)
 [x] Receiving all data: 48B
 [+] Receiving all data: Done (48B)
 PWNED_2A

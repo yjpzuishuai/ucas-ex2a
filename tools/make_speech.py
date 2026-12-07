@@ -120,6 +120,15 @@ def add_quote(doc, text):
     paragraph.paragraph_format.space_before = Pt(2)
     paragraph.paragraph_format.space_after = Pt(6)
     paragraph.paragraph_format.line_spacing = 1.45
+    p_pr = paragraph._p.get_or_add_pPr()
+    border = OxmlElement("w:pBdr")
+    left = OxmlElement("w:left")
+    left.set(qn("w:val"), "single")
+    left.set(qn("w:sz"), "18")
+    left.set(qn("w:space"), "10")
+    left.set(qn("w:color"), "9DB7D5")
+    border.append(left)
+    p_pr.append(border)
     add_inline(paragraph, text, size=11, color="1F2937")
 
 
@@ -186,6 +195,13 @@ def convert():
     in_code = False
     code_buf = []
     table_buf = []
+    quote_buf = []
+
+    def flush_quote():
+        nonlocal quote_buf
+        if quote_buf:
+            add_quote(doc, "".join(quote_buf))
+            quote_buf = []
 
     def flush_table():
         nonlocal table_buf
@@ -203,6 +219,7 @@ def convert():
         stripped = line.strip()
 
         if stripped.startswith("```"):
+            flush_quote()
             if in_code:
                 add_code(doc, code_buf)
                 code_buf = []
@@ -219,14 +236,28 @@ def convert():
             continue
 
         if stripped.startswith("|"):
+            flush_quote()
             table_buf.append(stripped)
             i += 1
             continue
         flush_table()
 
         if not stripped:
+            flush_quote()
             i += 1
             continue
+
+        # 引用块：">" 空行分段，连续引用行合并为一段
+        if stripped.startswith(">"):
+            content = stripped[1:].strip()
+            if content:
+                quote_buf.append(content)
+            else:
+                flush_quote()
+            i += 1
+            continue
+
+        flush_quote()
 
         if stripped == "---":
             paragraph = doc.add_paragraph()
@@ -247,8 +278,6 @@ def convert():
             add_heading(doc, stripped[4:].strip(), 3)
         elif stripped.startswith("## "):
             add_heading(doc, stripped[3:].strip(), 2)
-        elif stripped.startswith("> "):
-            add_quote(doc, stripped[2:].strip())
         elif stripped.startswith("- [ ]") or stripped.startswith("- [x]") or stripped.startswith("- [X]"):
             add_list(doc, stripped[2:].strip(), checkbox=True)
         elif stripped.startswith("- "):
@@ -267,6 +296,8 @@ def convert():
 
     if table_buf:
         flush_table()
+    if quote_buf:
+        flush_quote()
     if code_buf:
         add_code(doc, code_buf)
 
