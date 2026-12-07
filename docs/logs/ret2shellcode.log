@@ -9,11 +9,11 @@
     Stripped:   No
     Debuginfo:  Yes
 [x] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx'
-[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx': pid 623
+[+] Starting local process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx': pid 1074
 [x] Receiving all data
 [x] Receiving all data: 1B
+[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx' stopped with exit code 0 (pid 1074)
 [x] Receiving all data: 58B
-[*] Process '/mnt/g/国科大课程/软件系统安全/ex2a/src/bin/ret2shellcode_rwx' stopped with exit code 0 (pid 623)
 [+] Receiving all data: Done (58B)
 
 bye bye ~PWNED_2A
