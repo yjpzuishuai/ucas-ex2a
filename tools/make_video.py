@@ -34,7 +34,7 @@ SCENES = [
     },
     {
         "title": "实验环境与保护检查",
-        "narration": "现在做环境自检和保护检查。这条命令解析七个ELF文件，打印RELRO、Canary、NX、PIE。Partial RELRO说明GOT可写；No canary说明返回地址没被保护；NX说明数据不能当指令执行；No PIE说明代码地址固定。这四条决定了后面都走ROP：数据不可执行，但可以复用代码段里的指令。判断环境正确看两点：六道三十二位题都是NX加No PIE；ret2shellcode那一行必须有RWX段。",
+        "narration": "现在运行保护检查脚本。屏幕上每道题打印一行RELRO、Canary、NX、PIE。六道三十二位题都是Partial RELRO、无Canary、开启NX、无PIE，ret2shellcode那一行还多一个RWX段。为什么这很重要？NX表示栈上的数据不能当指令执行，所以不能直接把shellcode放在栈上；没有PIE表示代码地址固定，可以直接复用程序里已有的指令。这两条合起来，就是后面所有题都走ROP的原因。判断环境正确看两点：六道题都是NX加No PIE；ret2shellcode那一行必须有RWX段。",
         "kind": "term",
         "cmd": "python3 src/tools/checksec_all.py",
         "lines": [
@@ -47,7 +47,7 @@ SCENES = [
     },
     {
         "title": "ret2text",
-        "narration": "现在发送一百一十二个A，加上secure里调用system前那条mov指令的地址。一百一十二来自缓冲区到ebp的一百零八字节，再加四字节保存的ebp。跳这个位置是因为secure开头要读随机数，而这个位置已经把斜杠bin斜杠sh放到栈顶。屏幕上程序提示之后紧跟着PWNED和uid等于零，说明返回后进入了system，shell真的执行了echo和id。偏移错的话只会看到段错误。",
+        "narration": "现在运行ret2text的脚本。屏幕上先出现程序自己的提示，紧接着是PWNED和uid等于零。为什么会有这两行？因为输入太长，把main的返回地址覆盖了，程序返回时没有回到原来的调用者，而是跳到secure里调用system的那段代码；system启动了一个shell，脚本提前把echo和id送进去，shell执行后就打印了PWNED和uid。如果偏移算错，返回地址会指向无效内存，屏幕上只会看到段错误，不会有这两行。",
         "kind": "term",
         "cmd": "python3 exp/exp_ret2text.py",
         "lines": [
@@ -59,7 +59,7 @@ SCENES = [
     },
     {
         "title": "ret2shellcode",
-        "narration": "现在把四十四字节shellcode放在开头，补齐到一百一十二字节，最后写buf2的地址。程序会复制前一百字节到bss的buf2，返回地址改成buf2，返回后就从bss执行。这里必须有一块可读可写可执行的内存，checksec里的RWX就是它；官方题依赖旧内核，新内核不会这么做，所以我把数据段权限恢复成可执行，代码和地址没动。判断成功看bye bye之后有没有PWNED和uid等于零。",
+        "narration": "现在运行ret2shellcode的脚本。屏幕上先出现程序自己的bye bye，后面紧跟PWNED和uid等于零。为什么？因为程序会把输入复制到一块固定地址，而这块内存被设置为可执行；返回地址改成这块地址后，CPU直接执行我们写进去的机器码，机器码的作用就是启动shell。如果那块内存不可执行，跳过去会立刻段错误，只能看到bye bye，不会有后面两行。",
         "kind": "term",
         "cmd": "python3 exp/exp_ret2shellcode.py",
         "lines": [
@@ -72,7 +72,7 @@ SCENES = [
     },
     {
         "title": "ret2syscall",
-        "narration": "现在这条链先把eax设成十一，edx和ecx设成零，ebx设成字符串地址，最后跳到中断指令。因为程序没有system、也不能执行shellcode，只能用系统调用。三十二位下execve的调用号是十一，参数在ebx、ecx、edx。gadget弹栈顺序是edx、ecx、ebx，写反就全错。判断做对看中断之后直接出现PWNED和uid等于零；参数错的话execve失败，程序继续执行然后崩溃。",
+        "narration": "现在运行ret2syscall的脚本。屏幕上程序提示之后直接出现PWNED和uid等于零，没有别的输出。为什么？因为程序里没有system，我们就直接让程序发起execve系统调用：把调用号和三个参数放进寄存器，再执行中断指令进入内核，内核把当前进程替换成shell，脚本提前送进去的echo和id就被执行了。如果寄存器顺序写错，execve会失败，进程继续执行后面的指令然后崩溃，看不到shell。",
         "kind": "term",
         "cmd": "python3 exp/exp_ret2syscall.py",
         "lines": [
@@ -87,7 +87,7 @@ SCENES = [
     },
     {
         "title": "ret2libc1",
-        "narration": "现在构造system的调用栈：一百一十二字节填充、system的PLT地址、四字节占位、字符串地址。三十二位cdecl下system从esp加四取参数，我们ret进去时栈顶是返回地址占位，栈顶加四才是参数。system不区分call还是ret，只按约定读栈。关键是占位不能省，否则system把字符串地址当返回地址，结果报找不到命令或崩溃。出现PWNED和uid等于零，说明参数正确。",
+        "narration": "屏幕上出现PWNED和uid等于零。为什么？程序里虽然有system，但原本传给它的不是我们想要的命令；我们在栈上手工摆出system需要的位置：一个占位的返回地址，后面才是命令字符串的地址。system不关心自己是被正常调用还是被返回进入的，它只按约定从栈上取参数，所以取到的正好是shell命令。如果把占位那四个字节省掉，参数就会错位，system会去执行一个不存在的命令。",
         "kind": "term",
         "cmd": "python3 exp/exp_ret2libc1.py",
         "lines": [
@@ -100,7 +100,7 @@ SCENES = [
     },
     {
         "title": "ret2libc2",
-        "narration": "现在分两步：先用gets把斜杠bin斜杠sh写到bss的buf2，再用pop ebx弹掉gets的参数，进入system。这题二进制里没有这个字符串，所以要先写一个；gets需要可写内存，bss正好满足。pop是因为gets返回后参数还留在栈上，不清理的话system会把它当返回地址，参数就错位。判断成功看第二行输入被gets读走、system执行它，最后出现PWNED和uid等于零。",
+        "narration": "屏幕上出现PWNED和uid等于零。为什么？这个程序里没有现成的命令字符串，所以脚本先用gets把命令写进一块可写的数据区，再调用system执行它。中间还插了一条弹栈指令，因为gets返回后它的参数还留在栈上；不清理的话，system会把这个参数误当成返回地址，参数就错位了。判断成功看第二行输入被gets读走、system执行它，最后出现这两行。",
         "kind": "term",
         "cmd": "python3 exp/exp_ret2libc2.py",
         "lines": [
@@ -113,7 +113,7 @@ SCENES = [
     },
     {
         "title": "ret2libc3",
-        "narration": "现在做两阶段利用。第一阶段执行puts，参数是libc起始函数的GOT项，返回地址设回main。GOT里存的是真实地址，减去本地libc的偏移得到基址，再加上system和字符串的偏移。第二阶段再溢出，注意这次是通过ret回到main，栈少八字节，偏移是一百零四而不是一百一十二，照抄第一阶段就会覆盖错位置。判断做对看三点：基址末三位是零、地址落在libc区间、最后出现PWNED和uid等于零。",
+        "narration": "屏幕上先打印几个十六进制地址，然后才出现PWNED和uid等于零。为什么先有地址？因为程序里既没有system也没有命令字符串，只能先让它把libc里一个已知函数的真实地址打印出来；用这个地址减去本地libc的偏移，得到libc的加载基址，再加上system和字符串的偏移，就得到它们的运行时地址。之后脚本再溢出一次，调用system。判断泄露成功看三点：基址末尾是零、地址落在libc区间、最后出现PWNED和uid。",
         "kind": "term",
         "cmd": "python3 exp/exp_ret2libc3.py",
         "lines": [
@@ -127,7 +127,7 @@ SCENES = [
     },
     {
         "title": "高级 ROP：SROP",
-        "narration": "现在演示SROP，题目是二零一六春秋杯的smallest，程序只有read、ret和一条syscall。第一步连发三个起始地址，让read读二十四字节后回到read。第二步只发一个字节，把返回地址改成起始地址加三，跳过清零eax；此时eax是上次read的返回值一，程序执行write泄露栈地址。第三步构造第一帧，系统调用号是read，把第二帧写到栈上；发十五字节让read返回十五，触发rt_sigreturn。第四步第二帧设成execve，参数指向斜杠bin斜杠sh，再次触发sigreturn。之所以能成功，是因为信号帧在用户栈上，内核不校验来源。判断做对看三点：泄露地址是七f打头的栈区、两次sigreturn返回零和五十九、最后出现PWNED。两个坑：新版pwntools帧是三百零四字节，字符串位置要动态算；read有多少读多少，发送之间要留间隔。",
+        "narration": "屏幕上先出现泄露的栈地址，然后出现PWNED和uid等于零。为什么？这个程序只会读输入和返回，但它在收到信号时可以执行sigreturn。我们先利用read的返回值控制系统调用号，让它执行write把栈地址打印出来；再伪造一个信号帧，让sigreturn按我们的意愿恢复寄存器：第一次恢复成read，把第二帧写进来；第二次恢复成execve，直接启动shell。内核不会校验这个帧是不是它自己写的，所以这个方法是可行的。判断做对看三点：泄露地址是栈区、两次sigreturn的返回值正确、最后出现PWNED和uid。",
         "kind": "term",
         "cmd": "python3 exp/exp_srop.py",
         "lines": [
@@ -143,7 +143,7 @@ SCENES = [
     },
     {
         "title": "总结",
-        "narration": "现在统计七份日志里PWNED的次数，输出是七。每个脚本都向shell发送echo和id，只有命令真的执行才算成功。三点体会：偏移要从真实二进制推导；现代内核和旧writeup有环境差异；多阶段利用要控制发送节奏。完整分析在报告和Git仓库里，谢谢老师。",
+        "narration": "屏幕上输出七。为什么是七？因为每个脚本都向shell发送echo和id，只有命令真的执行、输出PWNED和uid，日志里才会出现这一行。这七次不是靠程序有没有崩溃来判断的。三点体会：偏移要从真实二进制推导；现代内核和旧writeup有环境差异；多阶段利用要控制发送节奏。完整分析在报告和Git仓库里，谢谢老师。",
         "kind": "title",
         "lines": [
             "ret2text / ret2shellcode / ret2syscall",
