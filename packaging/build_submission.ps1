@@ -1,7 +1,7 @@
 ﻿param(
     [string]$Name = "尹京鹏",
     [string]$StudentId = "202628015059026",
-    [string]$Video = "docs\演示视频.mp4",
+    [string]$Video = "..\meeting_01.mp4",
     [string]$Report = "docs\实验2A_报告.docx"
 )
 
@@ -23,10 +23,10 @@ foreach ($item in @("src", "tools")) {
         Copy-Item $source -Destination $srcTarget -Recurse -Force
     }
 }
-# 证据与图表随源码一起提交，便于复核
+# 运行日志随源码一起提交，便于复核；报告已内嵌图表，不再重复打包 figures
 $docsTarget = Join-Path $srcTarget "docs"
 New-Item -ItemType Directory -Path $docsTarget -Force | Out-Null
-foreach ($item in @("logs", "figures")) {
+foreach ($item in @("logs")) {
     $source = Join-Path $root "docs\$item"
     if (Test-Path $source) {
         Copy-Item $source -Destination $docsTarget -Recurse -Force
